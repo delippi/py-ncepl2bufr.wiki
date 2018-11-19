@@ -110,3 +110,54 @@ Files produced:
 
 ## 2. polar_supob - Used to plot radial wind observation from GSI pre-processed radial wind binary file.
 More to come
+`cd py-ncepbufr/polar_supob` and modify `run_superob_plot.ksh` for desired:
+* date (ANAL_TIME)
+* path to observations (OBS_PATH)
+* station id (staid)
+* radial wind or reflectivity (field)
+* elevation angle (anel0)
+
+`ksh [qsub] run_superob_plot.ksh`
+
+OUTPUT - should look like the following:
+> cp //scratch4/NCEPDEV/stmp4/Donald.E.Lippi/2015103018/dl2rw_tuned_30min//radar_supobs_from_level2 .\
+del_azimuth=3 del_elev=.25 del_range=3000. del_time=.5 minnum=20\
+3 .25 3000. .5 20\
+2015103018 KGRK 3 .25 3000. .5 20\
+   30.7200000000000       -97.3800000000000        179.000000000000     \
+ -0.178572222222222        224.907874642382       -11.3150000000000     \
+   359.788760384875        2.62216990296205       0.515641548742990     \
+   5283.55030532361     \
+...\
+ -0.171643614568926        723.740082326506       -14.6763485477178     \
+   355.377611754182        5.82481285177323        1.08735492635904     \
+   31846.9452595305     \
+ num_supob_boxes =        4307\
+ number of records read =       31118
+
+ 
+> You are using the following settings:\
+del_azimuth    : 3.0\
+start_az       : 0.0\
+end_az         : 360.0\
+number of rows (azimuths) ( 360.0 / 3.0 ) : 120\
+range_max      : 100000.0\
+del_range      : 3000.0\
+gates per beam : 33\
+number of columns (rw) ( 100000.0 / 3000.0 ) : 33.3333333333\
+giving the shape of (120, 33)
+
+
+> Max value should be... 23.0\
+The max rw value is:  23.0\
+3960  out of  [4307]  super ob boxes read\
+time it took to run: 0.81 seconds.\
+3 .25 3000. .5 20
+
+
+Files produced:
+* radar_supobs_from_level2 - an input unformatted fortran input file copied from a GSI run directory (required).
+* num_supob_boxes.bin - unformatted fortran file with the count of super ob boxes.
+* output.bin - unformatted fortran intermediate file processed from radar_supobs_from_level2. 
+* KGRK_2015103018_3000-3.0-0.500-20.png - this is a plot of the observations
+* KGRKstats2015103018tuned_30min - this is a short text document with info about the single value standard deviation, mean, and variance of the observations.
