@@ -72,7 +72,35 @@ Files produced:
 * KGRK_0.5_2015103018_0.5.txt- this is a short text document with info about the single value standard deviation, mean, and variance of the observations.
 
 ### Method 3: Plot standard deviation of observations over a time window.
+`cd py-ncepbufr/polar_l2rw/plot_drw_time_window` and modify `plot_radar_polar_timew_std.py` for desired:
+* path to observation file (OBS_FILE)
+* bufr message type (message_type1 & message_type2)
+* date (date)
+* station id (STAID)
+* elevation angle (anel0)
+* size of elevation angle height (del_anel)
+* size of observation time window (del_time; 0.125 = +/- 7.5 min or 15 hour time window)
 
+`ksh [qsub] run_timew_std.ksh` (you'll also want to modify the path in this file before running)
+
+OUTPUT - should look like the following:
+>Thus no job control in this shell.\
+Average obs with time window of 7.5 minutes\
+14086 NC006027 2015103017 52.5 7.5\
+14087 NC006027 2015103017 52.5 7.5\
+14088 NC006027 2015103017 52.5 7.5\
+...\
+42342 NC006028 2015103018 52.5 7.5\
+42342 SSTN,DATE/TIME :  KGRK [2015.0 10.0 30.0 18.0 5.0] 0.48 273.45 2\
+42342 SSTN,DATE/TIME :  KGRK [2015.0 10.0 30.0 18.0 5.0] 0.48 274.47 2\
+...\
+64094 NC006028 2015103018 52.5 7.5\
+64095 NC006028 2015103018 52.5 7.5\
+64096 NC006028 2015103018 52.5 7.5\
+shape of l2rwX is(3, 360, 400)\
+type= <type 'numpy.ndarray'>\
+shape of rw is(360, 400)\
+time it took to run: 611.22 seconds.
 
 ## 2. polar_supob - Used to plot radial wind observation from GSI pre-processed radial wind binary file.
 More to come
