@@ -102,5 +102,11 @@ type= <type 'numpy.ndarray'>\
 shape of rw is(360, 400)\
 time it took to run: 611.22 seconds.
 
+Files produced:
+* l2rwbufr.table - ignore this, it is just needed by the program
+* KGRK_0.5_2015103018_0.125_std.png - this is a plot of the observations
+* KGRK_0.5_2015103018_0.125_std.txt - this is a short text document with info about the single value standard deviation, mean, and variance of the observations.
+
+
 ## 2. polar_supob - Used to plot radial wind observation from GSI pre-processed radial wind binary file.
 More to come
