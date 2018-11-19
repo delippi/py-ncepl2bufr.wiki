@@ -112,10 +112,12 @@ Files produced:
 More to come
 `cd py-ncepbufr/polar_supob` and modify `run_superob_plot.ksh` for desired:
 * date (ANAL_TIME)
-* path to observations (OBS_PATH)
-* station id (staid)
-* radial wind or reflectivity (field)
-* elevation angle (anel0)
+* station id (STAID)
+* GSI experiment name (EXPLIST)
+* path to super obs from corresponding GSI experiment (SUPOBS_PATH)
+* the super obs file (SUPOBS_FILE)
+* path to this tool (PYBUFR_PATH)
+* GSI parm file (GSIPARM)
 
 `ksh [qsub] run_superob_plot.ksh`
 
